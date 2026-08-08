@@ -119,7 +119,11 @@ std::optional<std::vector<CellIndex>> PlannerCore::planPath(
 
     for (int i = 0; i < 8; ++i) {
       CellIndex neighbor(current.x + dx[i], current.y + dy[i]);
-      if (closed.count(neighbor) || !isFree(map, neighbor)) {
+      // The start cell is always traversable, even if it falls inside
+      // inflated space (e.g. the robot is sitting close to a wall) — we
+      // only ever need to leave it, never be blocked from occupying it.
+      bool neighbor_free = (neighbor == start) || isFree(map, neighbor);
+      if (closed.count(neighbor) || !neighbor_free) {
         continue;
       }
 

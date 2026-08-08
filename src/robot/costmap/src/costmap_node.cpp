@@ -1,5 +1,3 @@
-#include <cmath>
-
 #include "costmap_node.hpp"
 
 CostmapNode::CostmapNode() : Node("costmap"), costmap_(robot::CostmapCore(this->get_logger())) {
@@ -25,7 +23,7 @@ void CostmapNode::laserCallback(const sensor_msgs::msg::LaserScan::SharedPtr msg
 
   for (size_t i = 0; i < msg->ranges.size(); ++i) {
     double range = msg->ranges[i];
-    if (!std::isfinite(range) || range < msg->range_min || range > msg->range_max) {
+    if (!costmap_.isValidRange(range, msg->range_min, msg->range_max)) {
       continue;
     }
 

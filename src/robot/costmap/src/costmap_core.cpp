@@ -31,6 +31,12 @@ void CostmapCore::initializeCostmap()
   grid_.assign(static_cast<size_t>(width_) * static_cast<size_t>(height_), 0);
 }
 
+bool CostmapCore::isValidRange(double range, double sensor_range_min, double sensor_range_max) const
+{
+  double min_range = std::max(sensor_range_min, kMinObstacleRange);
+  return std::isfinite(range) && range >= min_range && range <= sensor_range_max;
+}
+
 void CostmapCore::convertToGrid(double range, double angle, int & x_grid, int & y_grid) const
 {
   // Obstacle position relative to the sensor, in metres
