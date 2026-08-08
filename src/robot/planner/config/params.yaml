@@ -1,3 +1,6 @@
-# planner_node:
-#   ros__parameters:
-    
+planner_node:
+  ros__parameters:
+    goal_tolerance: 0.5
+    replan_timeout: 5.0
+    occupancy_threshold: 50
+
